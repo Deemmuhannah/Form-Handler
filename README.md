@@ -1,25 +1,36 @@
-📄 Form Handler using HTML, PHP & MySQL (phpMyAdmin)
-This project is a basic web form that collects user data via an HTML form and stores it in a MySQL database using PHP. The database is managed through phpMyAdmin, commonly used with XAMPP or MAMP.
+# 📄 Form Handler: HTML, PHP & MySQL
 
-🚀 Features
-HTML form to collect user inputs (e.g., name, age, Id).
+A web form that collects a name and an age and stores them in a MySQL database with PHP.
 
-PHP script to handle form submission.
+| Form | Result |
+|---|---|
+| ![Form](screenshot-form.png) | ![Result](screenshot-result.png) |
 
-Data insertion into a MySQL database.
+## Features
 
-Server-side validation and error handling.
+- HTML form with client-side validation (required fields, numeric age)
+- PHP handler with server-side validation
+- **Prepared statements** that protect against SQL injection
+- Output escaping that protects against cross-site scripting (XSS)
+- Database settings kept in a separate `config.php`
 
-Easy to run locally using XAMPP/MAMP.
+## Project structure
 
-🛠️ Technologies Used
-HTML5
+| File | Purpose |
+|---|---|
+| `index.html` | The form |
+| `table.php` | Validates the input and saves it to the database |
+| `config.php` | Database connection settings |
+| `schema.sql` | Creates the database and the `DEEM` table |
 
-PHP (Server-side scripting)
+## Running locally (XAMPP / MAMP)
 
-MySQL (Database)
+1. Copy the folder into your server's web root (for example `htdocs/form-handler`).
+2. Start Apache and MySQL.
+3. In phpMyAdmin, import `schema.sql`.
+4. Edit `config.php` if your MySQL username or password is different.
+5. Open http://localhost/form-handler/.
 
-phpMyAdmin (Database GUI)
+## Tech
 
-XAMPP or MAMP (Local server)
-
+HTML5 · PHP · MySQL · phpMyAdmin
